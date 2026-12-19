@@ -2,6 +2,8 @@ import "./globals.css";
 import Link from "next/link";
 import React from "react";
 import Footer from "./components/footer";
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 export const metadata = {
   title: "Daniel Green — Full-Stack Developer & Product Builder",
@@ -54,7 +56,11 @@ export default function RootLayout({
           </div>
         </header>
 
-        <main className="max-w-5xl mx-auto px-6 min-h-screen">{children}</main>
+        <main className="max-w-5xl mx-auto px-6 min-h-screen">
+          {children}
+        </main>
+        <Analytics />
+        <SpeedInsights />
         <script
           src="https://api.portal.mrgreeny.dev/api/apps/site-assistant/widget.js?clientId=71491920-aaf2-4a25-87b7-2c892de20907&appId=c8b69b8d-faf8-4662-aa42-7bd8ea08a1cc&api=https://api.portal.mrgreeny.dev&frontend=https%3A%2F%2Fportal.mrgreeny.dev"
           async
